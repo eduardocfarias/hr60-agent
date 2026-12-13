@@ -87,10 +87,8 @@ next number to attack, with token and latency per span already recorded.
 
 ## Dec 13, 2026 — Failure tests from the phone: bad reading and chest pain
 
-Today Eduardo ran two deliberate failure tests from HR60Play, the phone companion, with fictional data and no watch. First, an unstable video reading was rejected with the reason on screen — movement, glare or low signal-to-noise — and no estimated number was shown. Second, he marked chest pain in the check-in, and the app answered with a medical warning before any result: seek medical evaluation, do not repeat the test without medical clearance.
-
-The agent mirrors the same rule. In its safety test, an alert symptom (dizziness and palpitations) skips every tool and every performance comment: the calm stop-and-seek-care answer took 8 ms, 0 tokens and 0 tool calls, against roughly two minutes for a normal run, and the trace went to Sentry like any other. Safety is the fastest path in the system, by design. Next, Eduardo asked for a help button inside that warning, so one tap opens WhatsApp to a trusted relative with the message ready — never sent automatically.
-
+Two deliberate failure-mode tests were executed from HR60Play, the phone companion, using simulated data and no watch, to validate refusal behaviour end to end. In the first, an unstable video reading was rejected with the cause stated on screen — movement, glare or low signal-to-noise ratio — and no estimated value was displayed. In the second, chest pain was marked in the post-effort check-in, and the medical warning was presented before any result: seek medical evaluation, do not repeat the test without medical clearance.
+The companion agent enforces the same precedence rule. In its safety test, an alert symptom (dizziness and palpitations) bypasses every tool and every performance comment: the calm stop-and-seek-care response completed in 8 ms, with 0 tokens and 0 tool calls, against roughly two minutes for a normal run, and the trace was recorded in Sentry like any other. The safety path is the fastest path in the system, by design. The next requirement, already implemented in the app, is an escalation action inside the warning itself: one tap opens WhatsApp to a registered trusted relative with the message prefilled — never transmitted automatically.
 
 ![HR60Play rejecting an unstable reading and showing a medical warning for the chest-pain check-in](https://dev-to-uploads.s3.us-east-2.amazonaws.com/uploads/articles/x6f5m3eu35df8ep5v7ma.png)
 
