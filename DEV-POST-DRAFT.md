@@ -80,10 +80,9 @@ trace as a failed tool span and a shorter, truthful answer.
 | Finger-sensor advice | wrong for face camera | facial-camera guidance only |
 | Camera error vs Garmin | unknown | −38/−28/−10 bpm metric, tracked |
 | Weather unavailable | risk of invented context | explicit refusal, no claim |
-| Alert symptom | performance talk | safety silence, seek care |
+| Alert symptom | performance talk, ~2 min, tokens spent | safety silence: 8 ms, 0 tokens, 0 tool calls |
 
-Free-model latency is real: full runs took about 2 minutes. That is the
-next number to attack, with token and latency per span already recorded.
+Free-model latency is real: full runs took about 2 minutes, and one weather-tool failure (HTTP 429) and one mid-run network failure were recorded and recovered or refused in-trace. The safety path, by contrast, is deterministic and measured: 8 ms, 0 tokens, 0 tool calls. A profile test added on Dec 13 confirms the rule holds for every profile: a sedentary cardiac patient reporting dizziness receives the same safety silence as a marathon runner — never athlete language, never a performance target — while a non-alert symptom keeps the calm 3-block format with numbers presented as a record for the cardiologist, never as a grade. Token and latency per span are already recorded for the next optimisation round.
 
 ## Dec 13, 2026 — Failure tests from the phone: bad reading and chest pain
 
