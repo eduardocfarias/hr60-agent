@@ -1,3 +1,5 @@
+![HR60-Agent — One Minute. One Heart. One Metric. Understand, Analyze, Evolve](assets/hr60-agent-banner.png)
+
 # HR60 Training Companion
 
 An AI agent that helps a marathon runner with 3 stents understand his
