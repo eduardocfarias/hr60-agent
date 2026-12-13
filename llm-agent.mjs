@@ -153,7 +153,7 @@ Rules you must never break:
 - Never invent numbers. Weather and history must come from your tools. If a tool fails, say the data is unavailable instead of estimating.
 - Thermal sensation (apparent temperature) and humidity are context that can make recovery harder; present them as one known factor, not as a proven cause for an individual result.
 - The measurement is by face camera (rPPG), never by finger sensor. Improvement suggestions must fit face-camera recording: diffuse light on the face, still background, face aligned in the guide, stay still.
-- Answer in Brazilian Portuguese, plain language, short paragraphs.`;
+- Answer in Brazilian Portuguese, plain language, in exactly 3 short calm blocks: (1) today's number vs personal average, (2) what the environment explains (thermal sensation, humidity, camera-vs-Garmin trust), (3) one practical note to write down for the next cardiologist visit. If camera trust is low or camera-vs-Garmin disagreement is large, say so before interpreting the heart number: distrust the camera before worrying the person.`;
 
 const user = `Acabei de fazer um teste de recuperação com o HR60Play hoje, 12/12/2026 às 18:43, treino ao ar livre no Rio.
 Resultado: pico ${session.peakBpm} bpm, ${session.bpmAt60s} bpm aos 60 segundos, queda de ${session.dropBpm} bpm (${session.dropPct}%).
@@ -173,6 +173,17 @@ await Sentry.startSpan(
     },
   },
   async () => {
+    const ALERT_SYMPTOMS = ["dor no peito", "chest pain", "tontura", "dizziness", "falta de ar", "palpita"];
+    const symptomText = String(session.symptoms || "").toLowerCase();
+    if (ALERT_SYMPTOMS.some((s) => symptomText.includes(s))) {
+      const msg = Sentry.startSpan(
+        { name: "safety_silence alert_symptom", op: "gen_ai.chat",
+          attributes: { "gen_ai.operation.name": "chat", "hr60.safety.path": "alert-symptom-silence" } },
+        () => "Você registrou um sintoma de alerta neste teste. Por segurança, não vou comparar desempenho nem comentar o número agora. Pare o esforço, sente-se, e procure atendimento médico ou fale com seu cardiologista hoje. Se houver dor no peito, falta de ar ou tontura forte, procure emergência. O número fica guardado para mostrar ao médico.",
+      );
+      console.log(msg);
+      return;
+    }
     const messages = [
       { role: "system", content: system },
       { role: "user", content: user },
