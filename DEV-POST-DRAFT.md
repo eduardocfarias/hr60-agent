@@ -84,6 +84,10 @@ trace as a failed tool span and a shorter, truthful answer.
 
 Free-model latency is real: full runs took about 2 minutes, and one weather-tool failure (HTTP 429) and one mid-run network failure were recorded and recovered or refused in-trace. The safety path, by contrast, is deterministic and measured: 8 ms, 0 tokens, 0 tool calls. A profile test added on Dec 13 confirms the rule holds for every profile: a sedentary cardiac patient reporting dizziness receives the same safety silence as a marathon runner — never athlete language, never a performance target — while a non-alert symptom keeps the calm 3-block format with numbers presented as a record for the cardiologist, never as a grade. Token and latency per span are already recorded for the next optimisation round.
 
+## Dec 14, 2026 — The repository is connected: errors now point to code lines
+
+Sentry confirmed by email that agent trace data is arriving, and suggested connecting the source repository so errors resolve to code lines. The GitHub integration was installed with access restricted to a single repository, eduardocfarias/hr60-agent, and a code mapping was created for the hr60-agent project (branch master, repository root). From now on, a failure captured in a trace can be followed back to the exact file and line that produced it, closing the loop between observation and correction. The free plan remains sufficient: the unlimited trial ends in 14 days and the account drops to the free tier automatically, with no charge.
+
 ## Dec 13, 2026 — Failure tests from the phone: bad reading and chest pain
 
 Two deliberate failure-mode tests were executed from HR60Play, the phone companion, using simulated data and no watch, to validate refusal behaviour end to end. In the first, an unstable video reading was rejected with the cause stated on screen — movement, glare or low signal-to-noise ratio — and no estimated value was displayed. In the second, chest pain was marked in the post-effort check-in, and the medical warning was presented before any result: seek medical evaluation, do not repeat the test without medical clearance.
@@ -95,7 +99,7 @@ The companion agent enforces the same precedence rule. In its safety test, an al
 
 ## What I do in this project
 
-I don't write the code — my assistant Bossa does, and another agent helps
+I don't write the code — my assistant Sisyphus cheerful does, and another agent helps
 on HR60. My part is the ideas (thermal sensation, Garmin crossing), the
 real tests on my own body, judging whether an answer helps or scares a
 cardiac patient, and the videos. Two AIs and one person who had a heart
